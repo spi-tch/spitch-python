@@ -13,6 +13,8 @@ Spitch maintains this SDK. See [CONTRIBUTING.md](CONTRIBUTING.md) for developmen
 
 See the REST API documentation and the full Python interface. [Spitch documentation](https://spitch.app/docs) · [Python API reference](api.md)
 
+The [registered voice example](examples/registered_voice.py) uses a consented reference recording to generate speech, then deletes the custom voice it created.
+
 ## Installation
 
 ```sh

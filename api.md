@@ -50,3 +50,20 @@ Read the prepaid USD credit for the account that owns the API key with `client.b
 ## Background transcription
 
 `client.speech.submit_transcription()`, `client.speech.get_transcription()`, `client.speech.wait_for_transcription()`. See the [two-process example](examples/transcription_job.py).
+
+# Voices
+
+Use the API key for the workspace that owns the voice. All four methods are also available on `AsyncSpitch`.
+
+- `client.voices.list().voices` lists the available built-in and custom voices. The list can be empty.
+- `client.voices.retrieve(voice_id)` returns its metadata.
+- `client.voices.register(audio=Path("reference.wav"), name=name, transcript=transcript, consent=True)` registers a recording of a speaker who gave permission. Supply the exact transcript. You can also pass a reference `language`. Registration sends one multipart request; if the connection fails, check your workspace before submitting again.
+- `client.voices.delete(voice_id)` deletes a custom voice owned by the workspace and returns its ID and deletion status.
+
+Pass the returned `voice_id` to `client.speech.generate(voice=voice.voice_id, text=...)`. The [runnable example](examples/registered_voice.py) generates a WAV and deletes the voice it created. Set `SPITCH_API_KEY` and supply your own consented recording:
+
+```bash
+python examples/registered_voice.py --audio reference.wav --name "Demo voice" \
+  --transcript "The exact words in your recording" --consent \
+  --text "The line to synthesize" --language en
+```

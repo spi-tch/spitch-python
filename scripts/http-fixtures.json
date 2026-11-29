@@ -106,5 +106,56 @@
       "request_id": "test-request",
       "text": "Hello"
     }
+  },
+  "GET /v1/voices": {
+    "response": {
+      "voices": [
+        {
+          "voice_id": "voice_0123456789abcdef0123456789abcdef",
+          "kind": "custom",
+          "status": "ready",
+          "name": "Consented test voice",
+          "language": null,
+          "created_at": "2026-11-29T00:00:00Z",
+          "updated_at": "2026-11-29T00:00:00Z"
+        }
+      ]
+    }
+  },
+  "POST /v1/voices": {
+    "required": [
+      "audio",
+      "transcript",
+      "name",
+      "consent"
+    ],
+    "multipart": true,
+    "voice_registration": true,
+    "response": {
+      "voice_id": "voice_0123456789abcdef0123456789abcdef",
+      "kind": "custom",
+      "status": "ready",
+      "name": "Consented test voice",
+      "language": null,
+      "created_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-11-29T00:00:00Z"
+    }
+  },
+  "GET /v1/voices/{id}": {
+    "response": {
+      "voice_id": "voice_0123456789abcdef0123456789abcdef",
+      "kind": "custom",
+      "status": "ready",
+      "name": "Consented test voice",
+      "language": null,
+      "created_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-11-29T00:00:00Z"
+    }
+  },
+  "DELETE /v1/voices/{id}": {
+    "response": {
+      "deleted": true,
+      "voice_id": "voice_0123456789abcdef0123456789abcdef"
+    }
   }
 }

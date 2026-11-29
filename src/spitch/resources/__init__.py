@@ -24,6 +24,14 @@ from .speech import (
     SpeechResourceWithStreamingResponse,
     AsyncSpeechResourceWithStreamingResponse,
 )
+from .voices import (
+    VoicesResource,
+    AsyncVoicesResource,
+    VoicesResourceWithRawResponse,
+    AsyncVoicesResourceWithRawResponse,
+    VoicesResourceWithStreamingResponse,
+    AsyncVoicesResourceWithStreamingResponse,
+)
 from .balance import (
     BalanceResource,
     AsyncBalanceResource,
@@ -52,6 +60,12 @@ __all__ = [
     "AsyncBalanceResourceWithRawResponse",
     "BalanceResourceWithStreamingResponse",
     "AsyncBalanceResourceWithStreamingResponse",
+    "VoicesResource",
+    "AsyncVoicesResource",
+    "VoicesResourceWithRawResponse",
+    "AsyncVoicesResourceWithRawResponse",
+    "VoicesResourceWithStreamingResponse",
+    "AsyncVoicesResourceWithStreamingResponse",
     "FilesResource",
     "AsyncFilesResource",
     "FilesResourceWithRawResponse",
