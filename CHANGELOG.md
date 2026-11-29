@@ -1,8 +1,10 @@
 # Changelog
 
-## 1.53.0 (unreleased)
+## 1.53.0 (2026-11-29)
 
 * Submit background transcription jobs, retrieve their status by ID, and wait with a configurable deadline.
+* Handle HTTP 429 on a file batch with bounded retries and the server’s retry delay. [Example](examples/rate_limited_batch.py)
+* Generate an Igbo greeting, save the WAV, and match its request ID in Studio Logs. [Sync starter](examples/first_request.py) · [Async starter](examples/first_request_async.py)
 
 ## 1.52.0 (2026-11-24)
 
