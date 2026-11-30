@@ -9,6 +9,7 @@ from ._client import Client, Spitch, Stream, Timeout, Transport, AsyncClient, As
 from ._models import BaseModel
 from ._version import __title__, __version__
 from ._response import APIResponse as APIResponse, AsyncAPIResponse as AsyncAPIResponse
+from ._webhooks import verify_webhook_signature
 from ._constants import DEFAULT_TIMEOUT, DEFAULT_MAX_RETRIES, DEFAULT_CONNECTION_LIMITS
 from ._exceptions import (
     APIError,
@@ -63,6 +64,7 @@ __all__ = [
     "Spitch",
     "AsyncSpitch",
     "file_from_path",
+    "verify_webhook_signature",
     "BaseModel",
     "DEFAULT_TIMEOUT",
     "DEFAULT_MAX_RETRIES",
