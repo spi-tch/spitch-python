@@ -23,6 +23,7 @@ from .._base_client import AsyncPaginator, make_request_options
 from ..types.file_meta import FileMeta
 from ..types.file_usage import FileUsage
 from ..types.file_delete_response import FileDeleteResponse
+from ..types.file_download_response import FileDownloadResponse
 
 __all__ = ["FilesResource", "AsyncFilesResource"]
 
@@ -134,11 +135,13 @@ class FilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> FileDownloadResponse:
         """
-        Download File
+        Create a signed URL for a ready workspace file.
 
         Args:
+          ttl: Lifetime in minutes, from 1 to 60 (default 15).
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -149,16 +152,20 @@ class FilesResource(SyncAPIResource):
         """
         if not file_id:
             raise ValueError(f"Expected a non-empty value for `file_id` but received {file_id!r}")
-        return self._get(
-            path_template("/v1/files/{file_id}/url", file_id=file_id),
-            options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=maybe_transform({"ttl": ttl}, file_download_params.FileDownloadParams),
+        # Keep returning the JSON mapping, including any additional server fields.
+        return cast(
+            FileDownloadResponse,
+            self._get(
+                path_template("/v1/files/{file_id}/url", file_id=file_id),
+                options=make_request_options(
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    query=maybe_transform({"ttl": ttl}, file_download_params.FileDownloadParams),
+                ),
+                cast_to=object,
             ),
-            cast_to=object,
         )
 
     def get(
@@ -360,11 +367,13 @@ class AsyncFilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> FileDownloadResponse:
         """
-        Download File
+        Create a signed URL for a ready workspace file.
 
         Args:
+          ttl: Lifetime in minutes, from 1 to 60 (default 15).
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -375,16 +384,20 @@ class AsyncFilesResource(AsyncAPIResource):
         """
         if not file_id:
             raise ValueError(f"Expected a non-empty value for `file_id` but received {file_id!r}")
-        return await self._get(
-            path_template("/v1/files/{file_id}/url", file_id=file_id),
-            options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=await async_maybe_transform({"ttl": ttl}, file_download_params.FileDownloadParams),
+        # Keep returning the JSON mapping, including any additional server fields.
+        return cast(
+            FileDownloadResponse,
+            await self._get(
+                path_template("/v1/files/{file_id}/url", file_id=file_id),
+                options=make_request_options(
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    query=await async_maybe_transform({"ttl": ttl}, file_download_params.FileDownloadParams),
+                ),
+                cast_to=object,
             ),
-            cast_to=object,
         )
 
     async def get(
