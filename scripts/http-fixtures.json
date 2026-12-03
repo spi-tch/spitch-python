@@ -42,7 +42,12 @@
       "ttl"
     ],
     "response": {
-      "url": "https://example.invalid/sample"
+      "file_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+      "url": "https://example.invalid/sample",
+      "expires_at": "2026-12-02T09:15:00Z",
+      "content_type": "audio/wav",
+      "original_name": "speech.wav",
+      "size_bytes": 364
     }
   },
   "POST /v1/files": {

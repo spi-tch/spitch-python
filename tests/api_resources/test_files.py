@@ -13,10 +13,21 @@ from spitch.types import (
     FileMeta,
     FileUsage,
     FileDeleteResponse,
+    FileDownloadResponse,
 )
 from spitch.pagination import SyncFilesCursor, AsyncFilesCursor
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
+
+
+def assert_download(file: FileDownloadResponse) -> None:
+    assert isinstance(file, dict)
+    assert file["file_id"] == "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+    assert file["url"] == "https://example.invalid/sample"
+    assert file["expires_at"] == "2026-12-02T09:15:00Z"
+    assert file.get("content_type") == "audio/wav"
+    assert file.get("original_name") == "speech.wav"
+    assert file.get("size_bytes") == 364
 
 
 class TestFiles:
@@ -98,7 +109,7 @@ class TestFiles:
         file = client.files.download(
             file_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(object, file, path=["response"])
+        assert_download(file)
 
     @parametrize
     def test_method_download_with_all_params(self, client: Spitch) -> None:
@@ -106,7 +117,7 @@ class TestFiles:
             file_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ttl=60,
         )
-        assert_matches_type(object, file, path=["response"])
+        assert_download(file)
 
     @parametrize
     def test_raw_response_download(self, client: Spitch) -> None:
@@ -117,7 +128,7 @@ class TestFiles:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         file = response.parse()
-        assert_matches_type(object, file, path=["response"])
+        assert_download(file)
 
     @parametrize
     def test_streaming_response_download(self, client: Spitch) -> None:
@@ -128,7 +139,7 @@ class TestFiles:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             file = response.parse()
-            assert_matches_type(object, file, path=["response"])
+            assert_download(file)
 
         assert cast(Any, response.is_closed) is True
 
@@ -315,7 +326,7 @@ class TestAsyncFiles:
         file = await async_client.files.download(
             file_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(object, file, path=["response"])
+        assert_download(file)
 
     @parametrize
     async def test_method_download_with_all_params(self, async_client: AsyncSpitch) -> None:
@@ -323,7 +334,7 @@ class TestAsyncFiles:
             file_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             ttl=60,
         )
-        assert_matches_type(object, file, path=["response"])
+        assert_download(file)
 
     @parametrize
     async def test_raw_response_download(self, async_client: AsyncSpitch) -> None:
@@ -334,7 +345,7 @@ class TestAsyncFiles:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         file = await response.parse()
-        assert_matches_type(object, file, path=["response"])
+        assert_download(file)
 
     @parametrize
     async def test_streaming_response_download(self, async_client: AsyncSpitch) -> None:
@@ -345,7 +356,7 @@ class TestAsyncFiles:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             file = await response.parse()
-            assert_matches_type(object, file, path=["response"])
+            assert_download(file)
 
         assert cast(Any, response.is_closed) is True
 

@@ -16,5 +16,6 @@ from .file_delete_response import FileDeleteResponse as FileDeleteResponse
 from .file_download_params import FileDownloadParams as FileDownloadParams
 from .text_tone_mark_params import TextToneMarkParams as TextToneMarkParams
 from .text_translate_params import TextTranslateParams as TextTranslateParams
+from .file_download_response import FileDownloadResponse as FileDownloadResponse
 from .speech_generate_params import SpeechGenerateParams as SpeechGenerateParams
 from .speech_transcribe_params import SpeechTranscribeParams as SpeechTranscribeParams
