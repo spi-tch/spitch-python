@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.54.0 (2026-12-03)
+
+* Get a typed signed download link with `client.files.download(file_id)` in both synchronous and asynchronous clients. Read the expiry from `expires_at` and save the audio using the signed URL. [Download example](examples/download_file.py)
+
 ## 1.53.0 (2026-11-29)
 
 * Submit background transcription jobs, retrieve their status by ID, and wait with a configurable deadline.
