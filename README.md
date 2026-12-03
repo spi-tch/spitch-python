@@ -36,7 +36,7 @@ To start in a clean Python environment, run the following in your project direct
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install spitch==1.53.0
+python -m pip install spitch==1.54.0
 ```
 
 Save the example as `first_request.py` and run `python first_request.py`. It makes one speech request with retries disabled and writes the Igbo greeting to `hello.wav` in the current directory. [Runnable starter](examples/first_request.py)
