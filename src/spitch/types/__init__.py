@@ -19,3 +19,4 @@ from .text_translate_params import TextTranslateParams as TextTranslateParams
 from .file_download_response import FileDownloadResponse as FileDownloadResponse
 from .speech_generate_params import SpeechGenerateParams as SpeechGenerateParams
 from .speech_transcribe_params import SpeechTranscribeParams as SpeechTranscribeParams
+from .audio_signature_verification import AudioSignatureVerification as AudioSignatureVerification

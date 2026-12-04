@@ -34,11 +34,12 @@ from .._exceptions import APITimeoutError
 from .._base_client import make_request_options
 from ..types.transcription import Transcription
 from ..types.transcription_job import TranscriptionJob
+from ..types.audio_signature_verification import AudioSignatureVerification
 
 __all__ = ["SpeechResource", "AsyncSpeechResource"]
 
 
-def _transcription_source(content: FileTypes | str | Omit, url: str | Omit) -> dict[str, object]:
+def _audio_source(content: FileTypes | str | Omit, url: str | Omit) -> dict[str, object]:
     if isinstance(content, Omit) == isinstance(url, Omit):
         raise ValueError("Supply exactly one audio source: content for a file or url for a public audio URL.")
     if not isinstance(content, (Omit, str)):
@@ -80,7 +81,7 @@ def _transcription_body(
     timestamp: str | None | Omit,
 ) -> dict[str, object]:
     return {
-        **_transcription_source(content, url),
+        **_audio_source(content, url),
         "language": language,
         "model": model,
         "special_words": special_words,
@@ -193,6 +194,32 @@ class SpeechResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=BinaryAPIResponse,
+        )
+
+    def verify(
+        self,
+        *,
+        content: FileTypes | Omit = omit,
+        url: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AudioSignatureVerification:
+        """Check an uploaded file or a public audio URL for signed Spitch metadata."""
+        body = _audio_source(content, url)
+        files = extract_files(body, paths=[["content"]])
+        return self._post(
+            "/v1/audio-signatures/verify",
+            body=body,
+            files=files,
+            options=make_request_options(
+                extra_headers={"Content-Type": "multipart/form-data", **(extra_headers or {})},
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+            ),
+            cast_to=AudioSignatureVerification,
         )
 
     def transcribe(
@@ -411,6 +438,32 @@ class AsyncSpeechResource(AsyncAPIResource):
             cast_to=AsyncBinaryAPIResponse,
         )
 
+    async def verify(
+        self,
+        *,
+        content: FileTypes | Omit = omit,
+        url: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AudioSignatureVerification:
+        """Check an uploaded file or a public audio URL for signed Spitch metadata."""
+        body = _audio_source(content, url)
+        files = extract_files(body, paths=[["content"]])
+        return await self._post(
+            "/v1/audio-signatures/verify",
+            body=body,
+            files=files,
+            options=make_request_options(
+                extra_headers={"Content-Type": "multipart/form-data", **(extra_headers or {})},
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+            ),
+            cast_to=AudioSignatureVerification,
+        )
+
     async def transcribe(
         self,
         *,
@@ -531,6 +584,7 @@ class SpeechResourceWithRawResponse:
             speech.generate,
             BinaryAPIResponse,
         )
+        self.verify = to_raw_response_wrapper(speech.verify)
         self.submit_transcription = to_raw_response_wrapper(speech.submit_transcription)
         self.get_transcription = to_raw_response_wrapper(speech.get_transcription)
         self.transcribe = to_raw_response_wrapper(
@@ -546,6 +600,7 @@ class AsyncSpeechResourceWithRawResponse:
             speech.generate,
             AsyncBinaryAPIResponse,
         )
+        self.verify = async_to_raw_response_wrapper(speech.verify)
         self.submit_transcription = async_to_raw_response_wrapper(speech.submit_transcription)
         self.get_transcription = async_to_raw_response_wrapper(speech.get_transcription)
         self.transcribe = async_to_raw_response_wrapper(
@@ -561,6 +616,7 @@ class SpeechResourceWithStreamingResponse:
             speech.generate,
             StreamedBinaryAPIResponse,
         )
+        self.verify = to_streamed_response_wrapper(speech.verify)
         self.submit_transcription = to_streamed_response_wrapper(speech.submit_transcription)
         self.get_transcription = to_streamed_response_wrapper(speech.get_transcription)
         self.transcribe = to_streamed_response_wrapper(
@@ -576,6 +632,7 @@ class AsyncSpeechResourceWithStreamingResponse:
             speech.generate,
             AsyncStreamedBinaryAPIResponse,
         )
+        self.verify = async_to_streamed_response_wrapper(speech.verify)
         self.submit_transcription = async_to_streamed_response_wrapper(speech.submit_transcription)
         self.get_transcription = async_to_streamed_response_wrapper(speech.get_transcription)
         self.transcribe = async_to_streamed_response_wrapper(
