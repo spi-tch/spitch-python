@@ -45,6 +45,24 @@ Methods:
 
 Set `SPITCH_API_KEY` for the workspace that owns the file and run [`python examples/download_file.py FILE_ID OUTPUT_PATH`](./examples/download_file.py) to save the audio. The link expires at `expires_at`. Call `files.download` again for a fresh link.
 
+## Migrate a local recording to direct transcription
+
+**Before.** A preliminary Files upload requires a signed-in workspace member. This step returns HTTP 403 with an API key.
+
+```python
+with open("ngozi.wav", "rb") as audio:
+    client.files.upload(file=audio)
+```
+
+**After.** Send the same recording as `content` to `speech.transcribe` and read `text` from its response.
+
+```python
+with open("ngozi.wav", "rb") as audio:
+    print(client.speech.transcribe(content=audio).text)
+```
+
+Set `SPITCH_API_KEY`, then run [`python examples/transcribe.py ngozi.wav`](./examples/transcribe.py) with your local recording. [Files migration guide](https://spitch.app/docs/api-reference/files/upload-file)
+
 # Balance
 
 Read the prepaid USD credit for the account that owns the API key with `client.balance.get()` or `await async_client.balance.get()`. The amount is an exact decimal string. An unsuccessful lookup raises an SDK error. [Endpoint reference](https://spitch.app/docs/api-reference/billing/check-balance) · [Runnable batch credit check](examples/check_balance.py)
