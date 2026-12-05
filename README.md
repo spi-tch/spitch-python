@@ -308,6 +308,29 @@ On timeout, an `APITimeoutError` is thrown.
 
 Note that requests that time out are [retried twice by default](#retries).
 
+## Receiving signed transcription webhooks
+
+Pass the unmodified request bytes, the `Spitch-Signature` header and your endpoint signing secret to the verifier before parsing the body.
+
+```python
+import json
+
+from spitch import verify_webhook_signature
+
+if verify_webhook_signature(raw_body, signature_header, endpoint_secret):
+    event = json.loads(raw_body)
+```
+
+The default freshness window is five minutes in either direction. Keep the receiver's clock synchronized. During secret rotation the header can contain two signatures and either corresponding secret can verify the delivery.
+
+The local receiver persists one receipt per signed event name and resource ID in SQLite. It accepts both job IDs (`data.id`) and task IDs (`data.task_id`). Set `SPITCH_WEBHOOK_SECRET` to the endpoint signing secret in your environment, then start it from the repository root. [Runnable receiver](examples/webhook_receiver.py)
+
+```sh
+python examples/webhook_receiver.py --port 8000 --database webhook-effects.sqlite3
+```
+
+POST requests go to `/webhooks/spitch`. The example accepts bodies up to 1 MiB. The first commit returns `{"status":"accepted"}`. A valid retry returns `{"status":"duplicate"}`, even after a restart. Use a separate database for each endpoint. If your application needs to trigger external work, queue that work durably in the same transaction.
+
 ## Advanced
 
 ### Logging
