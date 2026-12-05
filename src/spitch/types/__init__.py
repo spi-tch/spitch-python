@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .voice import Voice as Voice, VoiceListResponse as VoiceListResponse, VoiceDeleteResponse as VoiceDeleteResponse
 from .balance import Balance as Balance
 from .segment import Segment as Segment
 from .file_meta import FileMeta as FileMeta

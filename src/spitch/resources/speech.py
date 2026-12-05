@@ -34,6 +34,7 @@ from .._exceptions import APITimeoutError
 from .._base_client import make_request_options
 from ..types.transcription import Transcription
 from ..types.transcription_job import TranscriptionJob
+from ..types.speech_generate_params import VoiceID
 
 __all__ = ["SpeechResource", "AsyncSpeechResource"]
 
@@ -114,36 +115,7 @@ class SpeechResource(SyncAPIResource):
         self,
         *,
         text: str,
-        voice: Literal[
-            "sade",
-            "segun",
-            "femi",
-            "funmi",
-            "amina",
-            "aliyu",
-            "hasan",
-            "zainab",
-            "john",
-            "jude",
-            "lina",
-            "lucy",
-            "henry",
-            "kani",
-            "remi",
-            "kingsley",
-            "ngozi",
-            "amara",
-            "obinna",
-            "ebuka",
-            "hana",
-            "haile",
-            "tena",
-            "tesfaye",
-            "ufoma",
-            "tega",
-            "justice",
-            "boma",
-        ],
+        voice: VoiceID,
         format: Literal["mp3", "wav", "ogg_opus", "webm_opus", "mulaw", "alaw", "flac", "pcm_s16le"] | Omit = omit,
         language: str | Omit = omit,
         speed: float | Omit = omit,
@@ -160,7 +132,7 @@ class SpeechResource(SyncAPIResource):
         Args:
           text: The text for which you want to generate audio.
 
-          voice: The voice you want to be used for audio generation.
+          voice: A built-in voice name or a registered voice ID.
 
           format: The audio format for the returned audio data, defaults to `wav`.
 
@@ -330,36 +302,7 @@ class AsyncSpeechResource(AsyncAPIResource):
         self,
         *,
         text: str,
-        voice: Literal[
-            "sade",
-            "segun",
-            "femi",
-            "funmi",
-            "amina",
-            "aliyu",
-            "hasan",
-            "zainab",
-            "john",
-            "jude",
-            "lina",
-            "lucy",
-            "henry",
-            "kani",
-            "remi",
-            "kingsley",
-            "ngozi",
-            "amara",
-            "obinna",
-            "ebuka",
-            "hana",
-            "haile",
-            "tena",
-            "tesfaye",
-            "ufoma",
-            "tega",
-            "justice",
-            "boma",
-        ],
+        voice: VoiceID,
         format: Literal["mp3", "wav", "ogg_opus", "webm_opus", "mulaw", "alaw", "flac", "pcm_s16le"] | Omit = omit,
         language: str | Omit = omit,
         speed: float | Omit = omit,
@@ -376,7 +319,7 @@ class AsyncSpeechResource(AsyncAPIResource):
         Args:
           text: The text for which you want to generate audio.
 
-          voice: The voice you want to be used for audio generation.
+          voice: A built-in voice name or a registered voice ID.
 
           format: The audio format for the returned audio data, defaults to `wav`.
 

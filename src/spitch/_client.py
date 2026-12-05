@@ -35,10 +35,11 @@ from ._base_client import (
 )
 
 if TYPE_CHECKING:
-    from .resources import text, files, speech, balance
+    from .resources import text, files, speech, voices, balance
     from .resources.text import TextResource, AsyncTextResource
     from .resources.files import FilesResource, AsyncFilesResource
     from .resources.speech import SpeechResource, AsyncSpeechResource
+    from .resources.voices import VoicesResource, AsyncVoicesResource
     from .resources.balance import BalanceResource, AsyncBalanceResource
 
 __all__ = [
@@ -148,6 +149,12 @@ class Spitch(SyncAPIClient):
         from .resources.balance import BalanceResource
 
         return BalanceResource(self)
+
+    @cached_property
+    def voices(self) -> VoicesResource:
+        from .resources.voices import VoicesResource
+
+        return VoicesResource(self)
 
     @cached_property
     def with_raw_response(self) -> SpitchWithRawResponse:
@@ -361,6 +368,12 @@ class AsyncSpitch(AsyncAPIClient):
         return AsyncBalanceResource(self)
 
     @cached_property
+    def voices(self) -> AsyncVoicesResource:
+        from .resources.voices import AsyncVoicesResource
+
+        return AsyncVoicesResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncSpitchWithRawResponse:
         return AsyncSpitchWithRawResponse(self)
 
@@ -507,6 +520,12 @@ class SpitchWithRawResponse:
 
         return BalanceResourceWithRawResponse(self._client.balance)
 
+    @cached_property
+    def voices(self) -> voices.VoicesResourceWithRawResponse:
+        from .resources.voices import VoicesResourceWithRawResponse
+
+        return VoicesResourceWithRawResponse(self._client.voices)
+
 
 class AsyncSpitchWithRawResponse:
     _client: AsyncSpitch
@@ -538,6 +557,12 @@ class AsyncSpitchWithRawResponse:
         from .resources.balance import AsyncBalanceResourceWithRawResponse
 
         return AsyncBalanceResourceWithRawResponse(self._client.balance)
+
+    @cached_property
+    def voices(self) -> voices.AsyncVoicesResourceWithRawResponse:
+        from .resources.voices import AsyncVoicesResourceWithRawResponse
+
+        return AsyncVoicesResourceWithRawResponse(self._client.voices)
 
 
 class SpitchWithStreamedResponse:
@@ -571,6 +596,12 @@ class SpitchWithStreamedResponse:
 
         return BalanceResourceWithStreamingResponse(self._client.balance)
 
+    @cached_property
+    def voices(self) -> voices.VoicesResourceWithStreamingResponse:
+        from .resources.voices import VoicesResourceWithStreamingResponse
+
+        return VoicesResourceWithStreamingResponse(self._client.voices)
+
 
 class AsyncSpitchWithStreamedResponse:
     _client: AsyncSpitch
@@ -602,6 +633,12 @@ class AsyncSpitchWithStreamedResponse:
         from .resources.balance import AsyncBalanceResourceWithStreamingResponse
 
         return AsyncBalanceResourceWithStreamingResponse(self._client.balance)
+
+    @cached_property
+    def voices(self) -> voices.AsyncVoicesResourceWithStreamingResponse:
+        from .resources.voices import AsyncVoicesResourceWithStreamingResponse
+
+        return AsyncVoicesResourceWithStreamingResponse(self._client.voices)
 
 
 Client = Spitch
