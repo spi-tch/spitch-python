@@ -189,6 +189,9 @@ for file in first_page.items:
 
 ## File uploads
 
+For API-key transcription, send a local recording directly to `speech.transcribe`.
+If your integration calls `files.upload` first, follow the [before-and-after migration](./api.md#migrate-a-local-recording-to-direct-transcription).
+
 Request parameters that correspond to file uploads can be passed as `bytes`, or a [`PathLike`](https://docs.python.org/3/library/os.html#os.PathLike) instance or a tuple of `(filename, contents, media type)`.
 
 ```python

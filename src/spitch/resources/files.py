@@ -213,7 +213,11 @@ class FilesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FileMeta:
         """
-        Upload a file to your storage.
+        Upload an audio file to storage as a signed-in workspace member.
+
+        The preliminary Files upload is deprecated for API-key transcription.
+        Send the recording directly with `client.speech.transcribe(content=audio)`.
+        See https://spitch.app/docs/api-reference/files/upload-file for the migration.
 
         Args:
           extra_headers: Send extra headers
@@ -445,7 +449,11 @@ class AsyncFilesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FileMeta:
         """
-        Upload a file to your storage.
+        Upload an audio file to storage as a signed-in workspace member.
+
+        The preliminary Files upload is deprecated for API-key transcription.
+        Send the recording directly with `client.speech.transcribe(content=audio)`.
+        See https://spitch.app/docs/api-reference/files/upload-file for the migration.
 
         Args:
           extra_headers: Send extra headers
